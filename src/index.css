@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --volt: #2E7BFF;
+  --blue: #2e7bff;
+  --blue-bright: #4d9bff;
+  --blue-deep: #0a3d9e;
+  --danger: #ff4d4d;
+  --ink-900: #0a0a0c;
+  --ink-800: #111114;
+  --ink-700: #16161a;
+  --muted: #8a8a94;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0a0a0c;
+  color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Hide native cursor only on pointer devices (custom cursor takes over) */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor,
+  body.custom-cursor * {
+    cursor: none;
+  }
+}
+
+/* ===== Scroll-snap presentation container ===== */
+.snap-container {
+  height: 100vh;
+  overflow-y: scroll;
+  scroll-snap-type: y proximity;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-section {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+/* Thin volt scrollbar */
+.snap-container::-webkit-scrollbar {
+  width: 8px;
+}
+.snap-container::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+.snap-container::-webkit-scrollbar-thumb {
+  background: #26262c;
+  border-radius: 4px;
+}
+.snap-container::-webkit-scrollbar-thumb:hover {
+  background: var(--volt);
+}
+
+/* ===== Typography helpers ===== */
+.font-display {
+  font-family: 'Anton', Impact, sans-serif;
+  letter-spacing: 0.01em;
+}
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
+}
+.text-outline-volt {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--volt);
+}
+.text-volt-glow {
+  color: var(--volt);
+  text-shadow: 0 0 22px rgba(46, 123, 255, 0.45);
+}
+
+/* ===== Glass surface ===== */
+.glass {
+  background: rgba(22, 22, 26, 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.glass-strong {
+  background: rgba(18, 18, 22, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Utility: prevent text selection flicker during drag interactions */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
